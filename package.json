@@ -1,0 +1,16 @@
+{
+  "name": "fullstack-auth-app-2025-09-18",
+  "version": "1.0.0",
+  "description": "Full‑stack web application with Node.js backend and React frontend",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0"
+  }
+}

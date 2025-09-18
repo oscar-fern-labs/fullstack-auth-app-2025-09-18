@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fullstack Auth App</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/javascript">
+    const { useState, useEffect } = React;
+    function App() {
+      const [status, setStatus] = useState('loading');
+      useEffect(() => {
+        axios.get('/health')
+          .then(res => setStatus(res.data.status))
+          .catch(() => setStatus('error'));
+      }, []);
+      return React.createElement('div', null,
+        React.createElement('h1', null, 'Fullstack Auth App'),
+        React.createElement('p', null, `Backend status: ${status}`)
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
+</body>
+</html>
